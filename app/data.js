@@ -1,8 +1,11 @@
-// Deal data checked Fri 27 Nov 2026 ~14:15 WIB. Each price was read at the
+// Deal data checked Fri 27 Nov 2026. The first pass ran ~14:15 WIB; the
+// evening pass at 20:30 WIB re-checked headline prices and added the
+// Target and Walmart rows marked with "at". Each price was read at the
 // store page or in a deals source naming the store (see "src"), and every
 // store link opens the product page itself. Prices can change after the
 // check time; every card on the site shows both.
 const CHECKED = "27 Nov 2026, 14:15 WIB";
+const LATEST = "27 Nov 2026, 20:30 WIB";
 const DEALS = [
   { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Amazon", c: "Laptops", sale: 999, usual: 1299, url: "https://www.amazon.com/dp/B0GR1JTFP8", src: "TechSpot" },
   { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Best Buy", c: "Laptops", sale: 1049, usual: 1299, url: "https://www.bestbuy.com/product/apple-macbook-air-13-inch-laptop-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-memory-512gb-ssd-starlight/JJGCQLKCJZ/sku/6559890", src: "Best Buy store page" },
@@ -56,5 +59,7 @@ const DEALS = [
   { p: "Oral-B iO Series 8 Electric Toothbrush", s: "Amazon", c: "Beauty", sale: 149.99, usual: 249.99, url: "https://www.amazon.com/dp/B088CL4RKZ", src: "Popular Science" },
   { p: "Waterpik Aquarius Water Flosser", s: "Amazon", c: "Beauty", sale: 49.99, usual: 99.99, url: "https://www.amazon.com/dp/B00HFQQ0VU", src: "Popular Science" },
   { p: "Bruno Marc Cap-Toe Dress Shoes", s: "Amazon", c: "Fashion", sale: 32.5, usual: 40, url: "https://www.amazon.com/dp/B0BGGZ99T2", src: "9to5Toys" },
-  { p: "G Gradual Fleece Quarter-Zip Pullover", s: "Amazon", c: "Fashion", sale: 19, usual: 30, url: "https://www.amazon.com/dp/B0FJFJTMH2", src: "9to5Toys" }
+  { p: "G Gradual Fleece Quarter-Zip Pullover", s: "Amazon", c: "Fashion", sale: 19, usual: 30, url: "https://www.amazon.com/dp/B0FJFJTMH2", src: "9to5Toys" },
+  { p: "Apple AirPods Pro 3", s: "Target", c: "Audio", sale: 149.99, usual: 249.99, url: "https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609?TCID=OGS&AFID=google&CPNG=Electronics&adgroup=57-10&srsltid=AfmBOoqPzeyCl03qC-YKYn2eMQgT5XPymVSTIAGHHf6JEWePKz-DOGPf-g4", src: "Target store page", at: "27 Nov 2026, 20:30 WIB" },
+  { p: "Hisense 65\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 228, usual: 398, url: "https://www.walmart.com/ip/Hisense-65-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-65H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20206324665", src: "Walmart store page", at: "27 Nov 2026, 20:30 WIB" }
 ];
