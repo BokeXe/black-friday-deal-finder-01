@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoorBuster Board — Black Friday deals, checked</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">DB</span><div><h1>DoorBuster Board</h1><p>Black Friday &amp; Cyber Monday deals, checked by hand</p></div></div>
+  <div class="checked">Prices checked <strong id="checkedAt"></strong><br><span id="dealCount"></span> · prices can change, verify at the store</div>
+</header>
+<section class="controls" aria-label="Search and filters">
+  <input id="q" type="search" placeholder="Search products, stores, categories…" aria-label="Search deals">
+  <select id="cat" aria-label="Category filter"></select>
+  <select id="store" aria-label="Store filter"></select>
+  <select id="minOff" aria-label="Minimum discount">
+    <option value="0">Any discount</option>
+    <option value="25">25% off or more</option>
+    <option value="40">40% off or more</option>
+    <option value="50">50% off or more</option>
+  </select>
+  <select id="sort" aria-label="Sort deals">
+    <option value="score">Best deal score first</option>
+    <option value="off">Biggest discount first</option>
+    <option value="price">Lowest price first</option>
+    <option value="save">Biggest saving first</option>
+  </select>
+</section>
+<p class="how"><strong>How verdicts work:</strong> “New low” only where the source itself says lowest/new low. Otherwise the verdict follows discount depth vs the usual price shown at check time: 40%+ Strong deal, 25–39% Good deal, under 25% Routine sale. Every card names its source and check time.</p>
+<section id="compare" aria-label="Same product, compared across stores"></section>
+<main id="grid" class="grid" aria-live="polite"></main>
+<p id="empty" class="empty" hidden>No deals match those filters. Clear the search or lower the discount filter.</p>
+<footer>DoorBuster Board lists deals read at the store or in a deals source naming the store on 27 Nov 2026. Discounts are computed from the two prices shown. Store links open the product or a store search for it.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
