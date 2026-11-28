@@ -1,44 +1,41 @@
-// Deal data checked Fri 27 Nov 2026. The first pass ran ~14:15 WIB; the
-// evening pass at 20:30 WIB re-checked headline prices and added the
-// Target and Walmart rows marked with "at". Each price was read at the
-// store page or in a deals source naming the store (see "src"), and every
-// store link opens the product page itself. Prices can change after the
-// check time; every card on the site shows both.
-const CHECKED = "27 Nov 2026, 14:15 WIB";
-const LATEST = "27 Nov 2026, 20:30 WIB";
+// Deal data re-checked Sat 28 Nov 2026, 16:15 WIB. Every kept price was
+// read again at the store page or in a current deals source naming the
+// store (see "src"); stale, expired, or conflicting rows were dropped or
+// corrected. Every store link opens the product page itself. Prices can
+// change after the check time; every card shows the source and check time.
+const CHECKED = "28 Nov 2026, 16:15 WIB";
+const LATEST = "28 Nov 2026, 16:15 WIB";
 const DEALS = [
-  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Amazon", c: "Laptops", sale: 999, usual: 1299, url: "https://www.amazon.com/dp/B0GR1JTFP8", src: "TechSpot" },
+  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Amazon", c: "Laptops", sale: 999, usual: 1299, url: "https://www.amazon.com/dp/B0GR1JTFP8", src: "TechSpot + 9to5Toys" },
   { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Best Buy", c: "Laptops", sale: 1049, usual: 1299, url: "https://www.bestbuy.com/product/apple-macbook-air-13-inch-laptop-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-memory-512gb-ssd-starlight/JJGCQLKCJZ/sku/6559890", src: "Best Buy store page" },
   { p: "HP Omnibook 5 14\" 2K OLED (8GB, 256GB)", s: "Best Buy", c: "Laptops", sale: 449.99, usual: 799.99, url: "https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-256gb-storage-starlit-blue/J3KSW748W6/sku/6690110", src: "Best Buy store page" },
-  { p: "Dell XPS 13 (Core 5, 8GB, 256GB)", s: "Dell", c: "Laptops", sale: 549.99, usual: 749.99, url: "https://www.dell.com/en-us/shop/laptop-computers/spd/xps13dx13260", src: "Dell store page" },
-  { p: "Apple MacBook Neo 256GB", s: "Amazon", c: "Laptops", sale: 599, usual: 700, url: "https://www.amazon.com/dp/B0GR6FHGXX", src: "TechSpot" },
+  { p: "Dell XPS 13 (Core 5, 8GB, 256GB)", s: "Dell", c: "Laptops", sale: 549.99, usual: 749.99, url: "https://www.dell.com/en-us/shop/laptop-computers/spd/xps13dx13260", src: "DealNews + 9to5Toys", note: "Free shipping · deal ends Nov 30" },
+  { p: "Apple MacBook Neo 256GB", s: "Amazon", c: "Laptops", sale: 599, usual: 699, url: "https://www.amazon.com/dp/B0GR6FHGXX", src: "TechSpot + 9to5Toys" },
   { p: "Apple MacBook Neo 256GB", s: "Best Buy", c: "Laptops", sale: 649, usual: 699, url: "https://www.bestbuy.com/product/sku/6615878", src: "Best Buy store page" },
   { p: "Microsoft Surface Laptop 7 (256GB, 16GB)", s: "Amazon", c: "Laptops", sale: 899, usual: 1370, url: "https://www.amazon.com/dp/B0F569KLP8", src: "TechSpot" },
-  { p: "Dell 15.6\" FHD Touch Laptop (i5, 8GB, 512GB)", s: "Walmart", c: "Laptops", sale: 429, usual: 849.99, url: "https://www.walmart.com/ip/Dell-DC15250-15-6-inch-FHD-Touchscreen-Laptop-Intel-Core-i5-1334U-8GB-RAM-512GB-SSD-Carbon-Black/6387515296", src: "ComicBook" },
-  { p: "Apple AirPods Pro 3", s: "Amazon", c: "Audio", sale: 149, usual: 250, url: "https://www.amazon.com/dp/B0FQFB8FMG", src: "TechSpot + CNN", low: true },
+  { p: "Dell 15.6\" FHD Touch Laptop (i5, 8GB, 512GB)", s: "Walmart", c: "Laptops", sale: 429, usual: 849.99, url: "https://www.walmart.com/ip/Dell-DC15250-15-6-inch-FHD-Touchscreen-Laptop-Intel-Core-i5-1334U-8GB-RAM-512GB-SSD-Carbon-Black/6387515296", src: "CashbackIndex Nov 23–29 roundup" },
+  { p: "Apple AirPods Pro 3", s: "Amazon", c: "Audio", sale: 149, usual: 249, url: "https://www.amazon.com/dp/B0FQFB8FMG", src: "TechSpot + CNN + 9to5Toys", low: true },
   { p: "Apple AirPods Pro 3", s: "Best Buy", c: "Audio", sale: 149.99, usual: 249.99, url: "https://www.bestbuy.com/product/apple-airpods-pro-3-wireless-active-noise-cancelling-earbuds-with-heart-rate-sensing-feature-white/JJGCQLYK5F/sku/6376563", src: "Best Buy store page" },
   { p: "Sony WH-1000XM6 Headphones", s: "Amazon", c: "Audio", sale: 348, usual: 460, url: "https://www.amazon.com/dp/B0G6J3SV7P", src: "TechSpot + Android Authority", low: true },
-  { p: "Sony WH-1000XM5 Headphones", s: "Best Buy", c: "Audio", sale: 169.99, usual: 398, url: "https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG/sku/6505727", src: "Best Buy store page" },
+  { p: "Sony WH-1000XM5 Headphones", s: "Best Buy", c: "Audio", sale: 169.99, usual: 398, url: "https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG/sku/6505727", src: "HotHardware + Best Buy", low: true, note: "Doorbuster ends Nov 28" },
   { p: "Beats Studio Pro Headphones", s: "Amazon", c: "Audio", sale: 149, usual: 299.99, url: "https://www.amazon.com/dp/B0C8PR4W22", src: "Popular Science" },
-  { p: "Beats Solo4 Headphones", s: "Walmart", c: "Audio", sale: 69, usual: 199, url: "https://www.walmart.com/ip/Beats-by-Dr-Dre-Solo4-On-Ear-Wireless-Bluetooth-Headphones-Drenched-Gray/17203508556", src: "ComicBook" },
-  { p: "JBL Flip 6 Speaker", s: "Walmart", c: "Audio", sale: 79.95, usual: 129.95, url: "https://www.walmart.com/ip/JBL-Flip-6-Portable-Waterproof-Speaker-Camo/465821837", src: "ComicBook" },
+  { p: "Beats Solo4 Headphones (Matte Black)", s: "Walmart", c: "Audio", sale: 99.95, usual: 199.99, url: "https://www.walmart.com/ip/Beats-Solo4-Wireless-Headphones-On-Ear-Wireless-Headphones-Matte-Black/5326288985", src: "Walmart store page" },
+  { p: "JBL Flip 6 Speaker", s: "Walmart", c: "Audio", sale: 79.95, usual: 129.95, url: "https://www.walmart.com/ip/JBL-Flip-6-Portable-Waterproof-Speaker-Camo/465821837", src: "Yocharley Walmart roundup" },
   { p: "Sonos Arc Ultra Soundbar", s: "Amazon", c: "Audio", sale: 849, usual: 1100, url: "https://www.amazon.com/dp/B0DFK28LBB", src: "TechSpot" },
-  { p: "Nintendo Switch 2", s: "Woot", c: "Gaming", sale: 469, usual: 499, url: "https://electronics.woot.com/offers/new-nintendo-switch-2-system", src: "Woot store page" },
+  { p: "Nintendo Switch 2", s: "Woot", c: "Gaming", sale: 469, usual: 499, url: "https://electronics.woot.com/offers/new-nintendo-switch-2-system", src: "DealNews + Woot", note: "New · limit 1 · Prime shipping free · ends Nov 30" },
   { p: "Nintendo Switch 2 + Mario Kart World Bundle", s: "Best Buy", c: "Gaming", sale: 499.99, usual: 549.99, url: "https://www.bestbuy.com/product/switch-2-mario-kart-world-bundle/J7GSL57WWG/sku/6689812", src: "Best Buy store page" },
   { p: "Logitech G515 Lightspeed TKL Keyboard", s: "Amazon", c: "Gaming", sale: 89, usual: 160, url: "https://www.amazon.com/dp/B0D1FMK1NH", src: "TechSpot" },
   { p: "Logitech G502 Lightspeed Mouse", s: "Amazon", c: "Gaming", sale: 74, usual: 150, url: "https://www.amazon.com/dp/B07L4BM851", src: "TechSpot" },
-  { p: "Keychron K2 75% Keyboard", s: "Amazon", c: "Gaming", sale: 51, usual: 80, url: "https://www.amazon.com/dp/B07QBPDWLS", src: "TechSpot" },
-  { p: "Hisense 75\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 328, usual: 668, url: "https://www.walmart.com/ip/Hisense-75-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-75H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20272208349", src: "ComicBook" },
-  { p: "TCL 65\" S4CF 4K TV", s: "Best Buy", c: "TVs", sale: 229.99, usual: 469.99, url: "https://www.bestbuy.com/product/tcl-65-s4cf-series-4k-uhd-hdr-smart-tv-with-fire-tv-2026/J36QYTHZVP/sku/6687112", src: "Best Buy store page" },
-  { p: "Amazon Fire TV 4K", s: "Amazon", c: "TVs", sale: 19, usual: 60, url: "https://www.amazon.com/dp/B0G4XRP464", src: "TechSpot" },
-  { p: "Samsung Odyssey OLED G9 49\"", s: "Amazon", c: "Monitors", sale: 854, usual: 1300, url: "https://www.amazon.com/dp/B0CDQMQQS2", src: "TechSpot" },
-  { p: "Asus ROG XG27AQDMGR 27\" OLED", s: "Amazon", c: "Monitors", sale: 379, usual: 600, url: "https://www.amazon.com/dp/B0FWHPY1GJ", src: "TechSpot" },
+  { p: "Hisense 75\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 328, usual: 668, url: "https://www.walmart.com/ip/Hisense-75-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-75H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20272208349", src: "Walmart store page" },
+  { p: "TCL 65\" S4CF 4K TV", s: "Best Buy", c: "TVs", sale: 229.99, usual: 469.99, url: "https://www.bestbuy.com/product/tcl-65-s4cf-series-4k-uhd-hdr-smart-tv-with-fire-tv-2026/J36QYTHZVP/sku/6687112", src: "Best Buy store page", note: "Doorbuster ends Nov 28" },
+  { p: "Amazon Fire TV Stick 4K", s: "Amazon", c: "TVs", sale: 19, usual: 60, url: "https://www.amazon.com/dp/B0G4XRP464", src: "TechSpot + 9to5Toys", low: true },
+  { p: "Samsung Odyssey OLED G9 49\"", s: "Amazon", c: "Monitors", sale: 849, usual: 1300, url: "https://www.amazon.com/dp/B0CDQMQQS2", src: "TechSpot" },
   { p: "ASUS ROG 32\" 4K QD-OLED Monitor", s: "Amazon", c: "Monitors", sale: 899, usual: 1299.99, url: "https://www.amazon.com/dp/B0FP11PC4F", src: "Popular Science" },
   { p: "Ninja Air Fryer XL", s: "Amazon", c: "Home", sale: 89.99, usual: 179.99, url: "https://www.amazon.com/dp/B08QKTXT1N", src: "Popular Science" },
   { p: "Breville Barista Express", s: "Amazon", c: "Home", sale: 494.95, usual: 699.95, url: "https://www.amazon.com/dp/B00CH9QWOU", src: "Popular Science" },
   { p: "Dyson V9 Motorbar Vacuum", s: "Amazon", c: "Home", sale: 269.95, usual: 599.99, url: "https://www.amazon.com/dp/B0HGNPTSMT", src: "Popular Science" },
   { p: "Google Home Speaker (2026)", s: "Best Buy", c: "Smart Home", sale: 79.99, usual: 99.99, url: "https://www.bestbuy.com/product/google-home-speaker-coming-spring-2026-smart-speaker-with-gemini-for-home-voice-assistant-and-360-degree-sound-porcelain/J39TC8J854/sku/6642294", src: "Best Buy store page", low: true },
-  { p: "Samsung Galaxy S26 Ultra 256GB", s: "Amazon", c: "Phones", sale: 1049, usual: 1400, url: "https://www.amazon.com/dp/B0G4SWDH8P", src: "TechSpot" },
+  { p: "Samsung Galaxy S26 Ultra 256GB", s: "Amazon", c: "Phones", sale: 949, usual: 1400, url: "https://www.amazon.com/dp/B0G4SWDH8P", src: "TechSpot + 9to5Toys" },
   { p: "Apple iPad 11\" (11th-gen) 128GB", s: "Amazon", c: "Tablets", sale: 379, usual: 450, url: "https://www.amazon.com/dp/B0DZ75TN5F", src: "TechSpot" },
   { p: "Kindle Scribe Colorsoft", s: "Amazon", c: "Tablets", sale: 479.99, usual: 679.99, url: "https://www.amazon.com/dp/B0FC1WNVMX", src: "Popular Science" },
   { p: "Apple Watch Series 12 42mm", s: "Amazon", c: "Wearables", sale: 299, usual: 399, url: "https://www.amazon.com/dp/B0HJB63G4M", src: "9to5Toys", low: true },
@@ -58,8 +55,6 @@ const DEALS = [
   { p: "Dyson Airwrap i.d. Multi-Styler Set", s: "Amazon", c: "Beauty", sale: 499.99, usual: 709.99, url: "https://www.amazon.com/dp/B0GQD9Y72Z", src: "Popular Science" },
   { p: "Oral-B iO Series 8 Electric Toothbrush", s: "Amazon", c: "Beauty", sale: 149.99, usual: 249.99, url: "https://www.amazon.com/dp/B088CL4RKZ", src: "Popular Science" },
   { p: "Waterpik Aquarius Water Flosser", s: "Amazon", c: "Beauty", sale: 49.99, usual: 99.99, url: "https://www.amazon.com/dp/B00HFQQ0VU", src: "Popular Science" },
-  { p: "Bruno Marc Cap-Toe Dress Shoes", s: "Amazon", c: "Fashion", sale: 32.5, usual: 40, url: "https://www.amazon.com/dp/B0BGGZ99T2", src: "9to5Toys" },
-  { p: "G Gradual Fleece Quarter-Zip Pullover", s: "Amazon", c: "Fashion", sale: 19, usual: 30, url: "https://www.amazon.com/dp/B0FJFJTMH2", src: "9to5Toys" },
-  { p: "Apple AirPods Pro 3", s: "Target", c: "Audio", sale: 149.99, usual: 249.99, url: "https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609?TCID=OGS&AFID=google&CPNG=Electronics&adgroup=57-10&srsltid=AfmBOoqPzeyCl03qC-YKYn2eMQgT5XPymVSTIAGHHf6JEWePKz-DOGPf-g4", src: "Target store page", at: "27 Nov 2026, 20:30 WIB" },
-  { p: "Hisense 65\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 228, usual: 398, url: "https://www.walmart.com/ip/Hisense-65-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-65H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20206324665", src: "Walmart store page", at: "27 Nov 2026, 20:30 WIB" }
+  { p: "Apple AirPods Pro 3", s: "Target", c: "Audio", sale: 149.99, usual: 249.99, url: "https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609?TCID=OGS&AFID=google&CPNG=Electronics&adgroup=57-10&srsltid=AfmBOoqPzeyCl03qC-YKYn2eMQgT5XPymVSTIAGHHf6JEWePKz-DOGPf-g4", src: "USA Today Target roundup", note: "Target sale through Nov 29" },
+  { p: "Hisense 65\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 228, usual: 398, url: "https://www.walmart.com/ip/Hisense-65-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-65H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20206324665", src: "DealNews + Walmart", note: "Free shipping" }
 ];

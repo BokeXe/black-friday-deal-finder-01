@@ -9,18 +9,14 @@
 <body>
 <header class="top">
   <div class="brand"><span class="mark">DB</span><div><h1>DoorBuster Board</h1><p>Black Friday &amp; Cyber Monday deals, checked by hand</p></div></div>
-  <div class="checked">Latest prices checked <strong id="checkedAt"></strong><br><span id="dealCount"></span> · prices can change, verify at the store</div>
+  <div class="checked">Prices checked <strong id="checkedAt"></strong><br>Verify at the store before buying</div>
 </header>
-<section class="stats" aria-label="Board summary">
-  <div class="stat"><strong id="statDeals"></strong><span>checked deals</span></div>
-  <div class="stat"><strong id="statStores"></strong><span>stores compared</span></div>
-  <div class="stat"><strong id="statOff"></strong><span>deepest discount</span></div>
-  <div class="stat"><strong id="statSave"></strong><span>total savings listed</span></div>
-  <div class="stat"><strong id="statLow"></strong><span>source-called new lows</span></div>
-</section>
-<section class="picks" aria-label="Top picks">
-  <h2>Top picks right now <span>ranked by deal score: discount depth, new-low evidence, and dollars saved</span></h2>
-  <div id="pickRow" class="pickrow"></div>
+<section class="summary" aria-label="Board summary">
+  <span><strong id="statDeals"></strong> checked deals</span>
+  <span><strong id="statStores"></strong> stores</span>
+  <span><strong id="statOff"></strong> deepest cut</span>
+  <span><strong id="statSave"></strong> total savings</span>
+  <span><strong id="statLow"></strong> source-called new lows</span>
 </section>
 <section class="controls" aria-label="Search and filters">
   <input id="q" type="search" placeholder="Search products, stores, categories…" aria-label="Search deals">
@@ -48,13 +44,18 @@
   <label class="toggle"><input id="lowOnly" type="checkbox"> New lows only</label>
 </section>
 <nav id="chips" class="chips" aria-label="Category shortcuts"></nav>
-<p class="how"><strong>How verdicts work:</strong> “New low” only where the source itself says lowest/new low. Otherwise the verdict follows discount depth vs the usual price shown at check time: 40%+ Strong deal, 25–39% Good deal, under 25% Routine sale. Every card names its source and check time. Tap a card title for the full evidence.</p>
+<p class="legend"><strong>Verdicts:</strong> New low only where the source says so · 40%+ Strong deal · 25–39% Good deal · under 25% Routine sale. Score = discount + new-low evidence + dollars saved.</p>
+<section class="boardhead" aria-label="Deal board heading">
+  <h2>Best deals first</h2>
+  <span id="dealCount"></span>
+</section>
 <section id="compare" aria-label="Same product, compared across stores"></section>
 <main id="grid" class="grid" aria-live="polite"></main>
 <p id="empty" class="empty" hidden>No deals match those filters. Clear the search or lower the discount filter.</p>
 <dialog id="detail" aria-label="Deal detail"></dialog>
-<footer>DoorBuster Board lists deals read at the store or in a deals source naming the store on 27 Nov 2026. Discounts are computed from the two prices shown. Every store link opens the product page itself.</footer>
+<footer>DoorBuster Board lists deals read at the store or in a deals source naming the store on 28 Nov 2026. Discounts are computed from the two prices shown. Every store link opens the product page itself.</footer>
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="deal-math.js"></script>
+<script src="board.js"></script>
 </body>
 </html>
