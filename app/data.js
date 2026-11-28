@@ -1,23 +1,23 @@
-// Deal data re-checked Sat 28 Nov 2026, 16:15 WIB. Every kept price was
-// read again at the store page or in a current deals source naming the
-// store (see "src"); stale, expired, or conflicting rows were dropped or
-// corrected. Every store link opens the product page itself. Prices can
-// change after the check time; every card shows the source and check time.
+// Deal data checked Sat 28 Nov 2026. Full pass 16:15 WIB read every price
+// at the store page or in a current deals source naming the store (see
+// "src"). Evening pass 23:15 WIB re-verified headline prices (rows marked
+// "at"), corrected the Best Buy MacBook Air price, and removed Best Buy
+// doorbusters that ended Nov 28 so nothing stale reaches the Nov 29 final.
+// Every store link opens the product page itself. Prices can change after
+// the check time; every card shows the source and check time.
 const CHECKED = "28 Nov 2026, 16:15 WIB";
-const LATEST = "28 Nov 2026, 16:15 WIB";
+const LATEST = "28 Nov 2026, 23:15 WIB";
 const DEALS = [
-  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Amazon", c: "Laptops", sale: 999, usual: 1299, url: "https://www.amazon.com/dp/B0GR1JTFP8", src: "TechSpot + 9to5Toys" },
-  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Best Buy", c: "Laptops", sale: 1049, usual: 1299, url: "https://www.bestbuy.com/product/apple-macbook-air-13-inch-laptop-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-memory-512gb-ssd-starlight/JJGCQLKCJZ/sku/6559890", src: "Best Buy store page" },
-  { p: "HP Omnibook 5 14\" 2K OLED (8GB, 256GB)", s: "Best Buy", c: "Laptops", sale: 449.99, usual: 799.99, url: "https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-256gb-storage-starlit-blue/J3KSW748W6/sku/6690110", src: "Best Buy store page" },
+  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Amazon", c: "Laptops", sale: 999, usual: 1299, url: "https://www.amazon.com/dp/B0GR1JTFP8", src: "Mac Observer + 9to5Toys, Nov 28", at: "28 Nov 2026, 23:15 WIB" },
+  { p: "Apple MacBook Air 13 M5 (16GB, 512GB)", s: "Best Buy", c: "Laptops", sale: 999, usual: 1299, url: "https://www.bestbuy.com/product/apple-macbook-air-13-inch-laptop-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-memory-512gb-ssd-starlight/JJGCQLKCJZ/sku/6559890", src: "The Verge report, Nov 28", at: "28 Nov 2026, 23:15 WIB" },
   { p: "Dell XPS 13 (Core 5, 8GB, 256GB)", s: "Dell", c: "Laptops", sale: 549.99, usual: 749.99, url: "https://www.dell.com/en-us/shop/laptop-computers/spd/xps13dx13260", src: "DealNews + 9to5Toys", note: "Free shipping · deal ends Nov 30" },
-  { p: "Apple MacBook Neo 256GB", s: "Amazon", c: "Laptops", sale: 599, usual: 699, url: "https://www.amazon.com/dp/B0GR6FHGXX", src: "TechSpot + 9to5Toys" },
+  { p: "Apple MacBook Neo 256GB", s: "Amazon", c: "Laptops", sale: 599, usual: 699, url: "https://www.amazon.com/dp/B0GR6FHGXX", src: "9to5Toys, Nov 28", at: "28 Nov 2026, 23:15 WIB" },
   { p: "Apple MacBook Neo 256GB", s: "Best Buy", c: "Laptops", sale: 649, usual: 699, url: "https://www.bestbuy.com/product/sku/6615878", src: "Best Buy store page" },
   { p: "Microsoft Surface Laptop 7 (256GB, 16GB)", s: "Amazon", c: "Laptops", sale: 899, usual: 1370, url: "https://www.amazon.com/dp/B0F569KLP8", src: "TechSpot" },
   { p: "Dell 15.6\" FHD Touch Laptop (i5, 8GB, 512GB)", s: "Walmart", c: "Laptops", sale: 429, usual: 849.99, url: "https://www.walmart.com/ip/Dell-DC15250-15-6-inch-FHD-Touchscreen-Laptop-Intel-Core-i5-1334U-8GB-RAM-512GB-SSD-Carbon-Black/6387515296", src: "CashbackIndex Nov 23–29 roundup" },
-  { p: "Apple AirPods Pro 3", s: "Amazon", c: "Audio", sale: 149, usual: 249, url: "https://www.amazon.com/dp/B0FQFB8FMG", src: "TechSpot + CNN + 9to5Toys", low: true },
+  { p: "Apple AirPods Pro 3", s: "Amazon", c: "Audio", sale: 149, usual: 249, url: "https://www.amazon.com/dp/B0FQFB8FMG", src: "MacRumors leftover deals, Nov 28", low: true, at: "28 Nov 2026, 23:15 WIB" },
   { p: "Apple AirPods Pro 3", s: "Best Buy", c: "Audio", sale: 149.99, usual: 249.99, url: "https://www.bestbuy.com/product/apple-airpods-pro-3-wireless-active-noise-cancelling-earbuds-with-heart-rate-sensing-feature-white/JJGCQLYK5F/sku/6376563", src: "Best Buy store page" },
   { p: "Sony WH-1000XM6 Headphones", s: "Amazon", c: "Audio", sale: 348, usual: 460, url: "https://www.amazon.com/dp/B0G6J3SV7P", src: "TechSpot + Android Authority", low: true },
-  { p: "Sony WH-1000XM5 Headphones", s: "Best Buy", c: "Audio", sale: 169.99, usual: 398, url: "https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG/sku/6505727", src: "HotHardware + Best Buy", low: true, note: "Doorbuster ends Nov 28" },
   { p: "Beats Studio Pro Headphones", s: "Amazon", c: "Audio", sale: 149, usual: 299.99, url: "https://www.amazon.com/dp/B0C8PR4W22", src: "Popular Science" },
   { p: "Beats Solo4 Headphones (Matte Black)", s: "Walmart", c: "Audio", sale: 99.95, usual: 199.99, url: "https://www.walmart.com/ip/Beats-Solo4-Wireless-Headphones-On-Ear-Wireless-Headphones-Matte-Black/5326288985", src: "Walmart store page" },
   { p: "JBL Flip 6 Speaker", s: "Walmart", c: "Audio", sale: 79.95, usual: 129.95, url: "https://www.walmart.com/ip/JBL-Flip-6-Portable-Waterproof-Speaker-Camo/465821837", src: "Yocharley Walmart roundup" },
@@ -27,7 +27,6 @@ const DEALS = [
   { p: "Logitech G515 Lightspeed TKL Keyboard", s: "Amazon", c: "Gaming", sale: 89, usual: 160, url: "https://www.amazon.com/dp/B0D1FMK1NH", src: "TechSpot" },
   { p: "Logitech G502 Lightspeed Mouse", s: "Amazon", c: "Gaming", sale: 74, usual: 150, url: "https://www.amazon.com/dp/B07L4BM851", src: "TechSpot" },
   { p: "Hisense 75\" H5R1 4K Roku TV", s: "Walmart", c: "TVs", sale: 328, usual: 668, url: "https://www.walmart.com/ip/Hisense-75-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-75H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20272208349", src: "Walmart store page" },
-  { p: "TCL 65\" S4CF 4K TV", s: "Best Buy", c: "TVs", sale: 229.99, usual: 469.99, url: "https://www.bestbuy.com/product/tcl-65-s4cf-series-4k-uhd-hdr-smart-tv-with-fire-tv-2026/J36QYTHZVP/sku/6687112", src: "Best Buy store page", note: "Doorbuster ends Nov 28" },
   { p: "Amazon Fire TV Stick 4K", s: "Amazon", c: "TVs", sale: 19, usual: 60, url: "https://www.amazon.com/dp/B0G4XRP464", src: "TechSpot + 9to5Toys", low: true },
   { p: "Samsung Odyssey OLED G9 49\"", s: "Amazon", c: "Monitors", sale: 849, usual: 1300, url: "https://www.amazon.com/dp/B0CDQMQQS2", src: "TechSpot" },
   { p: "ASUS ROG 32\" 4K QD-OLED Monitor", s: "Amazon", c: "Monitors", sale: 899, usual: 1299.99, url: "https://www.amazon.com/dp/B0FP11PC4F", src: "Popular Science" },

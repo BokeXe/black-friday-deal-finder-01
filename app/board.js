@@ -21,6 +21,13 @@ function renderStats() {
   document.getElementById("statSave").textContent = money(DEALS.reduce((a, d) => a + savingOf(d), 0));
   document.getElementById("statLow").textContent = DEALS.filter(d => d.low).length;
 }
+function renderTopStrip() {
+  const top = [...DEALS].sort((a, b) => scoreOf(b) - scoreOf(a)).slice(0, 8);
+  document.getElementById("topstrip").innerHTML = `<div class="strip"><h2>Top 8 by deal score</h2>${top.map((d, i) => {
+    const v = verdictOf(d);
+    return `<div class="striprow"><span class="rank">#${i + 1}</span><span class="sprod">${esc(d.p)}</span><span class="sstore">${esc(d.s)}</span><span class="ssale">${money(d.sale)}</span><span class="susual">${money(d.usual)}</span><span class="soff">−${discountOf(d)}%</span><span class="sverdict ${v.cls}">${v.label}</span><span class="ssrc">Checked ${checkedOf(d)} · ${esc(d.src)}</span><a href="${d.url}" target="_blank" rel="noopener">View</a></div>`;
+  }).join("")}</div>`;
+}
 function renderCompare(list) {
   const byProduct = {};
   list.forEach(d => { (byProduct[d.p] = byProduct[d.p] || []).push(d); });
@@ -102,6 +109,7 @@ grid.addEventListener("click", e => {
 });
 renderStats();
 renderChips();
+renderTopStrip();
 renderDeals();
 if (preset.get("detail")) {
   const needle = preset.get("detail").toLowerCase();
